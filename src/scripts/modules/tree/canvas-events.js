@@ -27,6 +27,53 @@ export function initTreeCanvas(){
   appState.treeCanvas.ondblclick=onTreeDoubleClick;
   appState.treeCanvas.oncontextmenu=onTreeRightClick;
   appState.treeCanvas.onwheel=onTreeWheel;
+
+  if(!appState.treeCanvas.dataset.touchBound){
+    appState.treeCanvas.dataset.touchBound='1';
+    let pinchDist=0;
+    appState.treeCanvas.addEventListener('touchstart',(e)=>{
+      if(e.touches.length===2){
+        e.preventDefault();
+        const dx=e.touches[0].clientX-e.touches[1].clientX;
+        const dy=e.touches[0].clientY-e.touches[1].clientY;
+        pinchDist=Math.hypot(dx,dy);
+      }else if(e.touches.length===1){
+        e.preventDefault();
+        const t=e.touches[0];
+        onTreePointerDown({clientX:t.clientX,clientY:t.clientY,button:0});
+      }
+    },{passive:false});
+    appState.treeCanvas.addEventListener('touchmove',(e)=>{
+      if(e.touches.length===2&&pinchDist>0){
+        e.preventDefault();
+        const t0=e.touches[0],t1=e.touches[1];
+        const newDist=Math.hypot(t0.clientX-t1.clientX,t0.clientY-t1.clientY);
+        const ratio=newDist/pinchDist;
+        pinchDist=newDist;
+        const rect=appState.treeCanvas.getBoundingClientRect();
+        const midX=(t0.clientX+t1.clientX)/2-rect.left;
+        const midY=(t0.clientY+t1.clientY)/2-rect.top;
+        const wx=(midX-appState.treeTransform.x)/appState.treeTransform.scale;
+        const wy=(midY-appState.treeTransform.y)/appState.treeTransform.scale;
+        const nextScale=Math.max(0.35,Math.min(2.4,appState.treeTransform.scale*ratio));
+        appState.treeTransform.scale=nextScale;
+        appState.treeTransform.x=midX-wx*nextScale;
+        appState.treeTransform.y=midY-wy*nextScale;
+        renderTree();
+      }else if(e.touches.length===1){
+        e.preventDefault();
+        const t=e.touches[0];
+        window.dispatchEvent(new MouseEvent('mousemove',{clientX:t.clientX,clientY:t.clientY}));
+      }
+    },{passive:false});
+    appState.treeCanvas.addEventListener('touchend',(e)=>{
+      if(e.touches.length<2)pinchDist=0;
+      if(e.touches.length===0&&e.changedTouches[0]){
+        const t=e.changedTouches[0];
+        window.dispatchEvent(new MouseEvent('mouseup',{clientX:t.clientX,clientY:t.clientY}));
+      }
+    });
+  }
 }
 
 export function onTreeWheel(e){

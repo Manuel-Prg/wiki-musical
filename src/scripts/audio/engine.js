@@ -1,6 +1,37 @@
 import { appState } from '../core/state.js';
 
 let reverbBusNode=null;
+let reverbGainNode=null;
+let masterGainNode=null;
+
+export const AUDIO_MIX={
+  master:0.9,
+  instruments:1.0,
+  bass:1.0,
+  metronome:0.85,
+  reverb:0.22
+};
+
+export function setMixVolume(bus,val){
+  const v=Math.max(0,Math.min(1.5,Number(val)));
+  if(bus==='drums'){
+    if(window.DRUM)window.DRUM.vol=Math.max(0,Math.min(1,v));
+    const lbl=document.getElementById('mix-val-drums');
+    if(lbl)lbl.textContent=Math.round(v*100)+'%';
+    return;
+  }
+  if(bus in AUDIO_MIX){
+    AUDIO_MIX[bus]=v;
+    const lbl=document.getElementById('mix-val-'+bus);
+    if(lbl)lbl.textContent=Math.round(v*100)+'%';
+    if(bus==='master'&&masterGainNode&&appState.ac){
+      masterGainNode.gain.setTargetAtTime(v,appState.ac.currentTime,0.02);
+    }
+    if(bus==='reverb'&&reverbGainNode&&appState.ac){
+      reverbGainNode.gain.setTargetAtTime(v,appState.ac.currentTime,0.02);
+    }
+  }
+}
 
 export const ctx=()=>{
   if(!appState.ac){
@@ -18,7 +49,10 @@ export function setupStudioAudioBus(){
     comp.ratio.setValueAtTime(4,appState.ac.currentTime);
     comp.attack.setValueAtTime(0.005,appState.ac.currentTime);
     comp.release.setValueAtTime(0.18,appState.ac.currentTime);
-    comp.connect(appState.ac.destination);
+    masterGainNode=appState.ac.createGain();
+    masterGainNode.gain.setValueAtTime(AUDIO_MIX.master,appState.ac.currentTime);
+    comp.connect(masterGainNode);
+    masterGainNode.connect(appState.ac.destination);
     appState.masterOutNode=comp;
 
     // Synthesize a warm stereo hall impulse response for natural acoustic space
@@ -34,10 +68,11 @@ export function setupStudioAudioBus(){
     const conv=appState.ac.createConvolver();
     conv.buffer=ir;
     const revGain=appState.ac.createGain();
-    revGain.gain.value=0.22;
+    revGain.gain.value=AUDIO_MIX.reverb;
     conv.connect(revGain);
     revGain.connect(appState.masterOutNode);
     reverbBusNode=conv;
+    reverbGainNode=revGain;
 
     // Short burst buffer for realistic guitar pick / piano hammer transient
     const pLen=Math.floor(sr*0.028);
@@ -65,12 +100,14 @@ export function tone(freq,t,dur,inst='nylon',gain=0.13){
 
     // Special crisp woodblock/rimshot click for metronome
     if(inst==='click_hi'||inst==='click_lo'){
+      const clickGain=gain*AUDIO_MIX.metronome;
+      if(clickGain<=0.0001)return;
       const o=c.createOscillator(),g=c.createGain();
       o.type='triangle';
       o.frequency.setValueAtTime(freq,t);
       o.frequency.exponentialRampToValueAtTime(freq*0.42,t+0.032);
       g.gain.setValueAtTime(0.0001,t);
-      g.gain.linearRampToValueAtTime(gain,t+0.002);
+      g.gain.linearRampToValueAtTime(clickGain,t+0.002);
       g.gain.exponentialRampToValueAtTime(0.0001,t+0.038);
       o.connect(g);
       g.connect(out);
@@ -96,7 +133,9 @@ export function tone(freq,t,dur,inst='nylon',gain=0.13){
     };
 
     const r=recipes[inst]||recipes.nylon;
-    const finalGain=gain*(r.gainMul||1);
+    const busMul=(inst==='bass')?AUDIO_MIX.bass:AUDIO_MIX.instruments;
+    const finalGain=gain*(r.gainMul||1)*busMul;
+    if(finalGain<=0.0001)return;
 
     // Lowpass filter with dynamic pluck envelope
     const flt=c.createBiquadFilter();

@@ -1,6 +1,7 @@
 import { S, appState, li, nn } from '../core/state.js';
 import { $, BASS_TUN, TUN, showToast } from '../core/constants.js';
 import { fitBottomPad, rProj, renderAllViews } from '../core/helpers.js';
+import { syncHashForTab } from '../core/navigation-shortcuts.js';
 import { ctx, tone } from './engine.js';
 import { autoCorrelatePitch } from '../modules/academy/mic-teacher.js';
 import { renderTree } from '../modules/tree/canvas-renderer.js';
@@ -200,11 +201,11 @@ export function tunerDetectLoop(){
 
     const statusEl=$('tuner-status-pill');
     if(Math.abs(cents)<=4){
-      statusEl.innerHTML=`<span style="color:var(--g)">✅ ¡Cuerda ${midis.length-bestIdx}ª (${noteLbl}) AFINADA!</span>`;
+      statusEl.innerHTML=`<span style="color:var(--g)">Cuerda ${midis.length-bestIdx}ª (${noteLbl}) afinada</span>`;
     }else if(cents<0){
-      statusEl.innerHTML=`<span style="color:var(--a)">🔼 Baja (${Math.round(cents)}c) · Aprieta un poco la cuerda ${midis.length-bestIdx}ª</span>`;
+      statusEl.innerHTML=`<span style="color:var(--a)">Baja (${Math.round(cents)}c) · Aprieta un poco la cuerda ${midis.length-bestIdx}ª</span>`;
     }else{
-      statusEl.innerHTML=`<span style="color:var(--r)">🔽 Alta (+${Math.round(cents)}c) · Afloja un poco la cuerda ${midis.length-bestIdx}ª</span>`;
+      statusEl.innerHTML=`<span style="color:var(--r)">Alta (+${Math.round(cents)}c) · Afloja un poco la cuerda ${midis.length-bestIdx}ª</span>`;
     }
     renderTunerStrings();
   }
@@ -228,7 +229,12 @@ export function closeMobileNav(){
 export function toggleTheme(){
   S.theme=(S.theme==='dark'?'light':'dark');
   document.documentElement.setAttribute('data-theme',S.theme);
-  $('theme-btn').textContent=S.theme==='dark'?'Claro':'Oscuro';
+  const btn=$('theme-btn');
+  if(btn){
+    const lbl=S.theme==='dark'?'Cambiar a modo claro':'Cambiar a modo oscuro';
+    btn.title=lbl;
+    btn.setAttribute('aria-label',lbl);
+  }
   if(appState.currentTab==='tree')renderTree();
   if(appState.currentTab==='gsuite')renderGuitarSuite();
 }
@@ -239,6 +245,7 @@ export function setTab(tabId){
   if(typeof appState.gsPlaying!=='undefined'&&appState.gsPlaying)gsStopPlay();
   if(typeof VOC!=='undefined'&&VOC.playing)stopVocalExercisePlay();
   appState.currentTab=tabId;
+  syncHashForTab(tabId);
   closeMobileNav();
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
   document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
