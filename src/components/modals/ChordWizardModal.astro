@@ -1,0 +1,62 @@
+---
+---
+
+<!-- =========================================================================
+     MODAL WIZARD DE 3 PANTALLAS PARA ELEGIR ACORDE E INVERSIÓN (/BAJO)
+     ========================================================================= -->
+<div class="wizard-backdrop" id="chord-wizard" hidden>
+  <div class="wizard-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h2 id="wiz-header-title" style="margin:0;color:var(--a)">Seleccionar Acorde</h2>
+      <button class="b ghost" onclick="closeChordWizard()">✕</button>
+    </div>
+
+    <div class="wizard-steps">
+      <div class="wiz-pill active" id="wiz-pill-1" onclick="wizGoStep(1)">1 · Nota Raíz</div>
+      <div class="wiz-pill" id="wiz-pill-2" onclick="wizGoStep(2)">2 · Mayor / Menor</div>
+      <div class="wiz-pill" id="wiz-pill-3" onclick="wizGoStep(3)">3 · Extensión y /Bajo</div>
+    </div>
+
+    <!-- PANTALLA 1 -->
+    <div id="wiz-screen-1">
+      <p class="m" style="margin:0 0 8px">Elige la nota fundamental (naturales, sostenidos # o bemoles b):</p>
+      <div class="wiz-grid-notes" id="wiz-notes-container"></div>
+    </div>
+
+    <!-- PANTALLA 2 -->
+    <div id="wiz-screen-2" hidden>
+      <p class="m" style="margin:0 0 8px">Selecciona el modo para <b id="wiz-sel-root-lbl" style="color:var(--a)">Re</b>:</p>
+      <div class="wiz-quality-grid">
+        <button class="wiz-quality-btn" id="wiz-q-maj" onclick="wizSelectQuality('M')">
+          ☀️ MAYOR
+          <div class="m" style="margin-top:4px">Abierto, brillante, dominante</div>
+        </button>
+        <button class="wiz-quality-btn" id="wiz-q-min" onclick="wizSelectQuality('m')">
+          🌙 MENOR
+          <div class="m" style="margin-top:4px">Melancólico, profundo, íntimo</div>
+        </button>
+      </div>
+      <button class="b ghost" onclick="wizGoStep(1)">◀ Volver a Notas</button>
+    </div>
+
+    <!-- PANTALLA 3 -->
+    <div id="wiz-screen-3" hidden>
+      <p class="m" style="margin:0 0 6px">Extensión armónica para <b id="wiz-preview-lbl" style="color:var(--a);font-size:16px">Rem</b>:</p>
+      <div class="wiz-ext-grid" id="wiz-ext-container"></div>
+
+      <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--brd)">
+        <div class="m" style="font-weight:700;color:var(--t);margin-bottom:6px">Bajo Invertido Opcional (/Slash Chord, ej. Bm/C o Rem/Do):</div>
+        <div class="wrap" id="wiz-slash-container"></div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid var(--brd)">
+        <button class="b ghost" onclick="wizGoStep(2)">◀ Atrás</button>
+        <div class="wrap">
+          <button class="b" onclick="wizAudition()">🔊 Probar</button>
+          <button class="b on" onclick="wizConfirm()">✅ Confirmar Acorde</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,23 @@
+---
+---
+
+<!-- =========================================================================
+     MODAL: 🎤 EDITOR DE LETRA POR COMPÁS PARA TABLATURA Y KARAOKE
+     ========================================================================= -->
+<div class="wizard-backdrop" id="gs-lyric-modal" hidden>
+  <div class="wizard-modal" style="max-width:560px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h2 style="margin:0;color:var(--a)">🎤 Letra de la Canción (TAB & Karaoke en Ensayo)</h2>
+      <button class="b ghost" onclick="gsCloseLyricEditorModal()">✕</button>
+    </div>
+    <p class="m" style="margin:0 0 12px">
+      Escribe la frase o sílabas que se cantan en cada compás. Se mostrarán debajo de tu hoja <b>TAB en Guitar Suite</b> y se activarán como <b>Karaoke sincronizado en el Modo Ensayo</b> para toda la banda.
+    </p>
+    <div id="gs-lyric-inputs-list" style="max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:10px;border-top:1px solid var(--brd)">
+      <button class="b ghost" onclick="gsCloseLyricEditorModal()">Cancelar</button>
+      <button class="b green" onclick="gsSaveLyricsFromModal()">✅ Guardar Letra en TAB y Karaoke</button>
+    </div>
+  </div>
+</div>
+

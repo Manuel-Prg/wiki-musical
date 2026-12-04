@@ -1,0 +1,42 @@
+---
+---
+
+<!-- =========================================================================
+     MODAL: 📚 BIBLIOTECA DE LIBROS DE COMPOSICIÓN Y TEORÍA (RAG EN NAVEGADOR)
+     ========================================================================= -->
+<div class="wizard-backdrop" id="knowledge-library-modal" hidden>
+  <div class="wizard-modal" style="max-width:650px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h2 style="margin:0;color:var(--a)">📚 Biblioteca de Libros del Maestro Musical</h2>
+      <button class="b ghost" onclick="closeKnowledgeLibraryModal()">✕</button>
+    </div>
+    <p class="m" style="margin:0 0 12px">
+      Sube tus propios libros o apuntes de teoría musical (archivos <b>.txt</b>, <b>.md</b> o pega fragmentos de tus PDFs). El Maestro Musical buscará dentro de estos textos cada vez que le pidas componer o sugerir acordes.
+    </p>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;background:var(--p2);padding:10px;border-radius:10px;border:1px solid var(--brd)">
+      <button class="b green" onclick="$('kb-files-in').click()">📂 Subir Libros (.txt / .md)</button>
+      <input type="file" id="kb-files-in" accept=".txt,.md,.json" multiple style="display:none" onchange="importBooksFromFiles(event)">
+      <button class="b on" onclick="toggleAddManualBookBox()">✍️ Pegar Texto de un Libro / PDF</button>
+      <button class="b ghost" onclick="exportKnowledgeLibrary()">💾 Exportar Biblioteca</button>
+    </div>
+
+    <!-- Formulario para pegar texto directo de un libro -->
+    <div id="kb-manual-box" hidden style="background:var(--p2);padding:12px;border-radius:10px;border:1px solid var(--a);margin-bottom:12px">
+      <input type="text" id="kb-book-title" placeholder="Título del Libro o Capítulo (ej. Armonía Moderna Vol. 1)" style="width:100%;margin-bottom:8px">
+      <textarea id="kb-book-content" rows="5" placeholder="Pega aquí el contenido del capítulo, reglas de progresiones, escalas, cadencias..." style="width:100%;background:var(--p);color:var(--t);border:1px solid var(--brd);border-radius:8px;padding:8px;font:12.5px system-ui"></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px">
+        <button class="b ghost" onclick="toggleAddManualBookBox()">Cancelar</button>
+        <button class="b green" onclick="saveManualBookToLibrary()">➕ Guardar en la Biblioteca</button>
+      </div>
+    </div>
+
+    <!-- Lista de libros cargados -->
+    <div id="kb-books-list" style="max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px"></div>
+
+    <div style="display:flex;justify-content:flex-end;margin-top:14px;padding-top:10px;border-top:1px solid var(--brd)">
+      <button class="b on" onclick="closeKnowledgeLibraryModal()">✅ Cerrar Biblioteca</button>
+    </div>
+  </div>
+</div>
+

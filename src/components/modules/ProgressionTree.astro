@@ -1,0 +1,148 @@
+---
+---
+
+  <!-- =====================================================================
+       MÓDULO 1: ÁRBOL DE PROGRESIÓN + MAESTRO IA (3/4 LIENZO, 1/4 CHAT)
+       ===================================================================== -->
+  <div class="tab-pane" id="pane-tree">
+    <div class="ai-split-layout">
+      <!-- PANEL IZQUIERDO: EL LIENZO Y VISOR (3/4) -->
+      <div class="ai-split-left">
+        <div class="mod1-workspace">
+          <!-- ZONA IZQUIERDA (3/5 del sub-panel): LIENZO DE NODOS Y MÚLTIPLES LOOPS -->
+          <div>
+            <div class="canvas-wrapper">
+              <canvas id="tree-canvas"></canvas>
+          <div class="canvas-top-bar">
+            <div class="playback-hud-banner" id="playback-hud-banner" hidden>
+              <span><i class="legend-dot" style="background:#46b881"></i><b id="hud-now-playing">Sonando: —</b></span>
+              <span style="color:var(--a);font-weight:800" id="hud-now-repeat">Vuelta 1/1</span>
+              <span><i class="legend-dot" style="background:#38bdf8;box-shadow:0 0 8px #38bdf8"></i><b id="hud-next-playing" style="color:#38bdf8">Sigue: —</b></span>
+            </div>
+
+            <div class="bridge-suggest-bar" id="bridge-suggest-bar" hidden>
+              <span style="font-weight:700;color:var(--a);font-size:12px" id="bridge-suggest-lbl">🔗 Sugerencia de inicio para enlazar con el loop anterior:</span>
+              <div class="wrap" id="bridge-suggest-btns"></div>
+              <button class="b ghost" onclick="$('bridge-suggest-bar').hidden=true" style="padding:2px 6px">✕</button>
+            </div>
+          </div>
+
+          <!-- Barra flotante inferior del Canvas -->
+          <div class="canvas-bottom-bar">
+            <div class="wrap">
+              <button class="b" id="btn-tree-undo" onclick="popTreeUndo()" title="Regresar un paso atrás (Deshacer)">↩️ Back</button>
+              <button class="b hot" onclick="openRandomMelodyModal()" title="Generar una melodía completa al azar con estilo">🎲 Melodía Random</button>
+              <button class="b on" onclick="spawnNewLoopOnCanvas()" title="Crear otra estructura (ej. Coro, Verso 2 o 2do instrumento) en el mismo lienzo">➕ Nuevo Loop</button>
+              <button class="b" onclick="openChordWizard('treeRoot')" title="Cambiar el acorde inicial del loop activo">🎵 Acorde Inicial</button>
+              <button class="b" onclick="addSilenceStepToActiveLoop()" title="Insertar un compás en silencio en el loop activo">+ 𝄽 Silencio</button>
+              <button class="b green" id="btn-manual-close" onclick="closeActiveLoop()" title="Cerrar el loop activo y mostrar su engrane central">🔒 Cerrar Loop</button>
+            </div>
+            <div class="wrap">
+              <div class="hud-pill">
+                <i class="legend-dot" style="background:#d95940"></i>Inicio ·
+                <i class="legend-dot" style="background:#46b881"></i>Sonando ·
+                <i class="legend-dot" style="background:#38bdf8"></i>Sigue (osu!) ·
+                Scroll: Zoom · <b>⚙️</b>: Configurar/Mover
+              </div>
+              <button class="b ghost" onclick="treeZoom(1.15)" title="Acercar">＋</button>
+              <button class="b ghost" onclick="treeZoom(0.85)" title="Alejar">－</button>
+              <button class="b ghost" onclick="autoArrangeAllLoops()" title="Centrar y ordenar todos los loops">🎯</button>
+              <button class="b ghost" id="btn-toggle-tree-ai" onclick="toggleTreeAiPanel()" title="Mostrar / Ocultar Maestro Musical IA" style="padding:4px 8px;font-size:14px">🤖</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ZONA DERECHA (2/5): VISOR DE PISADA CON ALTERNATIVAS DE GUITARRA -->
+      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px">
+            <h3 style="margin:0">Visor de Pisada</h3>
+            <div class="hdr-nav">
+              <button class="tab-btn active" id="ti-gt" onclick="setTreeInst('guitar')" style="padding:4px 10px;font-size:12px">Guitarra</button>
+              <button class="tab-btn" id="ti-pn" onclick="setTreeInst('piano')" style="padding:4px 10px;font-size:12px">Piano</button>
+              <button class="tab-btn" id="ti-bs" onclick="setTreeInst('bass')" style="padding:4px 10px;font-size:12px">Bajo</button>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
+            <div id="tree-inst-title" style="font-size:24px;font-weight:800;color:var(--a);font-family:Georgia,serif">Rem</div>
+            <div id="tree-inst-notes" class="m">Re · Fa · La</div>
+          </div>
+
+          <!-- Contenedor del diagrama -->
+          <div id="tree-inst-panel" style="min-height:225px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:rgba(0,0,0,0.16);border:1px solid var(--brd);border-radius:10px;padding:12px"></div>
+
+          <!-- Botón inferior de Pisadas Alternas (exclusivo para Guitarra para no saturar el mástil) -->
+          <div id="guitar-alt-bar" style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;background:var(--p2);padding:7px 10px;border-radius:8px;border:1px solid var(--brd)">
+            <button class="b ghost" onclick="cycleGuitarVoicing(-1)" style="padding:3px 9px">◀ Anterior</button>
+            <span id="guitar-alt-lbl" style="font-size:12px;font-weight:700;color:var(--t)">Posición 1/1 · Traste 1</span>
+            <button class="b on" onclick="cycleGuitarVoicing(1)" style="padding:3px 10px">🔄 Pisada Alterna ▶</button>
+          </div>
+        </div>
+
+        <!-- Ajuste del Acorde Seleccionado -->
+        <div style="border-top:1px solid var(--brd);padding-top:12px">
+          <h3>Ajuste del Acorde Seleccionado</h3>
+          <div class="wrap" style="margin-bottom:10px">
+            <button class="b" onclick="audition(treeInspectedChord)">🔊 Escuchar</button>
+            <button class="b" onclick="openChordWizard('treeEdit')">✏️ Editar Acorde / Bajo (/)</button>
+            <button class="b" onclick="toggleInspectedSilence()">𝄽 Alternar Silencio</button>
+          </div>
+          <div class="wrap" style="justify-content:space-between">
+            <label class="m">Compases que dura este acorde:
+              <select id="step-bars-select" onchange="setSelectedNodeBars(+this.value)">
+                <option value="1">1 Compás</option>
+                <option value="2">2 Compases</option>
+                <option value="3">3 Compases</option>
+                <option value="4">4 Compases</option>
+              </select>
+            </label>
+            <button class="b ghost" onclick="openGearModalForLoop(activeLoopId)" title="Abrir configuración de este loop">⚙️ Configurar Loop</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ZONA INFERIOR DEL MÓDULO 1: PASOS DE LOOPS CERRADOS Y BOTÓN AJUSTAR -->
+    <div class="bottom-sequence-bar">
+      <div class="seq-loops-row" id="loop-steps-strip"></div>
+      <div class="wrap">
+        <button class="b on" onclick="autoArrangeAllLoops()" title="Acomodar todos los loops de izquierda a derecha en orden (Intro, Verso 1, Coro, Verso 2...)">📐 Ajustar y Ordenar Lienzo</button>
+        <button class="b hot" onclick="openRh()" title="Ensayar con la banda lo que construiste en el árbol" style="font-size:13.5px;padding:7px 14px">🎸 <span data-i="m_rh">Modo Ensayo</span> ➔</button>
+      </div>
+    </div>
+  </div>
+
+      <!-- PANEL DERECHO: CHAT IA - MAESTRO MUSICAL (1/4) -->
+      <div class="ai-split-right" id="tree-ai-aside" hidden>
+        <div class="ai-chat-header" style="justify-content:space-between;flex-wrap:wrap;gap:6px">
+          <span>🤖 Maestro Musical IA</span>
+          <div class="wrap" style="gap:4px">
+            <button class="b" onclick="openKnowledgeLibraryModal()" style="padding:2px 8px;font-size:11px" title="Cargar o gestionar tus libros de composición musical">📚 Libros (<span id="kb-count-badge">6</span>)</button>
+            <button class="b ghost" onclick="toggleTreeAiPanel()" style="padding:2px 7px" title="Ocultar chat">✕</button>
+          </div>
+        </div>
+        <div style="padding:6px 12px;background:var(--p2);border-bottom:1px solid var(--brd);display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--m)">
+          <span>Motor: <b id="ai-engine-status" style="color:var(--g)">Teoría + Libros Integrados</b></span>
+          <label style="cursor:pointer;display:inline-flex;align-items:center;gap:4px" title="Si activas Ollama, intentará conectarse a localhost:11434; si no está activo, usará el motor musical integrado">
+            <input type="checkbox" id="use-ollama-chk" onchange="AI_BRAIN.useOllama=this.checked;updateAiEngineBadge()"> Usar Ollama
+          </label>
+        </div>
+        <div class="ai-chat-messages" id="ai-chat-history">
+          <div class="chat-msg ai">
+            ¡Hola! Soy el <b>Maestro IA exclusivo del Árbol de Progresión</b> (por defecto en <b>Canal 1</b>). Prueba pedirme:<br>
+            • <i>"Genera un coro en 4/4 con 8 acordes en arpegio"</i><br>
+            • <i>"Genera un verso"</i> (crea automáticamente el siguiente Verso disponible)<br>
+            • <i>"Genera un Verso 1 para el Canal 2 que sea en arpegio"</i> (toma el Verso 1 del Canal 1 y crea el Canal 2 en paralelo)<br>
+            • <i>"En el Verso 2 cambia los últimos 2 acordes por otra combinación"</i>
+          </div>
+        </div>
+        <div class="ai-chat-input-area">
+          <input type="text" id="ai-chat-input" placeholder="Ej: Genera un Verso 1 para el Canal 2 en arpegio..." onkeypress="if(event.key==='Enter') sendAIPrompt()">
+          <button onclick="sendAIPrompt()">➔</button>
+        </div>
+      </div>
+    </div>
+  </div>
+

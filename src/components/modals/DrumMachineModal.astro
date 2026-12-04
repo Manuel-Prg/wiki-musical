@@ -1,0 +1,44 @@
+---
+---
+
+<!-- =========================================================================
+     MODAL: 🥁 CAJA DE RITMOS (10 PRESETS RÍTMICOS EN LOOP)
+     ========================================================================= -->
+<div class="wizard-backdrop" id="drum-machine-modal" hidden>
+  <div class="wizard-modal" style="max-width:580px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h2 style="margin:0;color:var(--a)">🥁 Caja de Ritmos en Loop</h2>
+      <button class="b ghost" onclick="closeDrumModal()">✕</button>
+    </div>
+    <p class="m" style="margin:0 0 12px">
+      Selecciona uno de los <b>10 presets rítmicos</b> para acompañar tus progresiones en el <b>Árbol</b>, <b>Guitar Suite</b> y <b>Modo Ensayo</b> sincronizado al BPM actual.
+    </p>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;background:var(--p2);padding:10px 14px;border-radius:10px;border:1px solid var(--brd);margin-bottom:12px;flex-wrap:wrap;gap:10px">
+      <div class="wrap">
+        <button class="b green" id="dm-toggle-btn" onclick="toggleDrumEnabled()">🥁 Caja de Ritmos: OFF</button>
+        <button class="b" id="dm-preview-btn" onclick="toggleDrumStandalonePreview()">▶ Probar Ritmo Solo</button>
+      </div>
+      <label class="m">Volumen Batería:
+        <input type="range" id="dm-vol" min="10" max="100" value="75" oninput="DRUM.vol=+this.value/100" style="width:90px;vertical-align:middle">
+      </label>
+    </div>
+
+    <!-- Grilla de 10 Presets de Ritmos -->
+    <div id="dm-presets-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:8px;margin-bottom:14px"></div>
+
+    <!-- Visualizador de los 16 pasos (Bombo, Tarola, Hi-Hat, Percusión) -->
+    <div style="background:var(--bg);border:1px solid var(--brd);border-radius:10px;padding:10px 12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <span class="m" style="font-weight:800;color:var(--a)" id="dm-cur-preset-lbl">Patrón de 16 pasos (haz clic en un cuadro para personalizar):</span>
+        <small class="m">1 compás (semicorcheas)</small>
+      </div>
+      <div id="dm-step-grid" style="display:flex;flex-direction:column;gap:5px"></div>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;margin-top:14px;padding-top:10px;border-top:1px solid var(--brd)">
+      <button class="b on" onclick="closeDrumModal()">✅ Listo</button>
+    </div>
+  </div>
+</div>
+

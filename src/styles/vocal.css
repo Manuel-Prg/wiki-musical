@@ -1,0 +1,20 @@
+/* Vocal Studio / Smule Pitch Trainer Styles */
+.vocal-canvas-wrap{
+  position:relative;
+  height:340px;
+  background:radial-gradient(circle at 50% 30%,#1f1a24 0%,#0f0c12 100%);
+  border:1.5px solid var(--brd);
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+#vocal-canvas{width:100%;height:100%;display:block}
+.vocal-status-pill{
+  padding:6px 14px;
+  border-radius:99px;
+  font-weight:800;
+  font-size:13px;
+  background:var(--p2);
+  border:1.5px solid var(--brd);
+}
+

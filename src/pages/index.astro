@@ -1,0 +1,64 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import TopBar from '../components/TopBar.astro';
+
+import HomeLaunchpad from '../components/modules/HomeLaunchpad.astro';
+import ProgressionTree from '../components/modules/ProgressionTree.astro';
+import ChordDictionary from '../components/modules/ChordDictionary.astro';
+import RequintoAcademy from '../components/modules/RequintoAcademy.astro';
+import GuitarSuite from '../components/modules/GuitarSuite.astro';
+import VocalMode from '../components/modules/VocalMode.astro';
+
+import LyricEditorModal from '../components/modals/LyricEditorModal.astro';
+import KnowledgeLibraryModal from '../components/modals/KnowledgeLibraryModal.astro';
+import TunerModal from '../components/modals/TunerModal.astro';
+import RandomMelodyModal from '../components/modals/RandomMelodyModal.astro';
+import DrumMachineModal from '../components/modals/DrumMachineModal.astro';
+import LoopGearModal from '../components/modals/LoopGearModal.astro';
+import ChordWizardModal from '../components/modals/ChordWizardModal.astro';
+
+import LocalPlayerBar from '../components/players/LocalPlayerBar.astro';
+import AcademyPlayerBar from '../components/players/AcademyPlayerBar.astro';
+import GuitarSuitePlayerBar from '../components/players/GuitarSuitePlayerBar.astro';
+import RehearsalOverlay from '../components/RehearsalOverlay.astro';
+---
+
+<Layout title="Wiki Musical · Power By SkofGzz">
+  <div class="app-shell">
+    <Header />
+
+    <div class="app-main">
+      <TopBar />
+
+      <main class="app-content">
+        <HomeLaunchpad />
+        <ProgressionTree />
+        <ChordDictionary />
+        <RequintoAcademy />
+        <GuitarSuite />
+        <VocalMode />
+      </main>
+    </div>
+  </div>
+
+  <LyricEditorModal />
+  <KnowledgeLibraryModal />
+  <TunerModal />
+  <RandomMelodyModal />
+  <DrumMachineModal />
+  <LoopGearModal />
+  <ChordWizardModal />
+
+  <LocalPlayerBar />
+  <AcademyPlayerBar />
+  <GuitarSuitePlayerBar />
+  <RehearsalOverlay />
+
+  <div id="toast"></div>
+  <div id="print"></div>
+
+  <script>
+    import '../scripts/main.js';
+  </script>
+</Layout>

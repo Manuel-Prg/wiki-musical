@@ -1,0 +1,27 @@
+/* Toast */
+#toast{
+  position:fixed;
+  bottom:72px;
+  right:20px;
+  background:var(--p2);
+  color:var(--t);
+  border:1.5px solid var(--a);
+  padding:9px 15px;
+  border-radius:8px;
+  box-shadow:var(--shadow);
+  z-index:110;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .22s;
+  font-size:13px;
+  font-weight:600;
+}
+#toast.show{opacity:1}
+
+#print{display:none}
+@media print{
+  body>*:not(#print){display:none!important}
+  body{background:#fff;color:#000;padding:0}
+  #print{display:block;color:#000;background:#fff;padding:20px}
+  .pg{display:flex;flex-wrap:wrap;gap:12px}.pc{border:1px solid #888;padding:8px;width:175px;break-inside:avoid;text-align:center}
+}

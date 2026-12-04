@@ -1,0 +1,30 @@
+---
+---
+
+<!-- =========================================================================
+     BARRA INFERIOR EXCLUSIVA DE GUITAR SUITE (MÓDULO 5)
+     ========================================================================= -->
+<div id="gs-tr" hidden>
+  <div class="wrap" style="gap:10px">
+    <button class="b on" id="gs-play-btn" onclick="gsTogglePlay()" style="min-width:135px;font-size:13.5px">▶ Play Tablatura</button>
+    <button class="b on" id="gs-metro-btn" onclick="gsToggleMetronome()" title="Activar/Desactivar Metrónomo">🔔 Metrónomo: ON</button>
+    <button class="b" id="gs-drum-btn" onclick="openDrumModal()" title="Abrir Caja de Ritmos en Loop">🥁 Caja de Ritmos: OFF</button>
+    <label class="m">BPM:
+      <input type="range" id="gs-bpm" min="40" max="220" value="90" oninput="S.bpm=+this.value;$('gs-bv').textContent=this.value;$('bpm').value=this.value;$('bv').textContent=this.value" style="width:95px;vertical-align:middle">
+      <b id="gs-bv" style="color:var(--t)">90</b>
+    </label>
+    <label class="m">Afinación:
+      <select id="gs-tun" onchange="S.tuning=this.value;vc={};renderAllViews()"></select>
+    </label>
+  </div>
+
+  <div class="wrap" style="gap:8px">
+    <button class="b ghost" id="gs-bot-llm-btn" onclick="toggleGsLlmSplit()" title="Mostrar / Ocultar Maestro Musical IA" style="padding:5px 9px;font-size:14px">🤖</button>
+    <button class="b on" onclick="gsSaveToBrowser()" title="Guardar tablatura en navegador">💾 Guardar</button>
+    <button class="b green" onclick="gsExportTabFile()" title="Descargar archivo de tablatura (.json)">📥 Descargar</button>
+    <button class="b" onclick="$('gs-file-in').click()" title="Cargar archivo de tablatura (.json)">📂 Cargar</button>
+    <input type="file" id="gs-file-in" accept=".json" style="display:none" onchange="gsImportTabFile(event)">
+    <button class="b hot" onclick="gsExportPDF()" title="Exportar Tablatura en PDF">📄 Exportar PDF</button>
+  </div>
+</div>
+

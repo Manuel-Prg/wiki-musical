@@ -1,0 +1,136 @@
+---
+---
+
+  <!-- =====================================================================
+       MÓDULO 3: ACADEMIA DE REQUINTO
+       ===================================================================== -->
+        <!-- Controles Superiores Llamativos para Modo, Frase, Escala o Ejercicios de Digitación -->
+  <div class="tab-pane" id="pane-academy">
+  <div style="display:grid;grid-template-columns:1fr;gap:16px">
+    <section class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+        <div>
+          <h2>🎓 Academia de Requinto</h2>
+          <p class="m" style="margin:0">Aprende frases, ejercicios de digitación y escalas nota por nota sobre el diapasón.</p>
+        </div>
+        <button class="b green" id="btn-mic-teacher" onclick="toggleMicTeacher()">🎙️ Modo Maestro (Conectar Micrófono)</button>
+      </div>
+        <div class="acad-hero-controls">
+          <div class="acad-ctrl-box">
+            <label>1 · Modo de Entrenamiento</label>
+            <select id="acad-mode" onchange="updateAcademyMode()">
+              <option value="phrase">🎼 Frases de Requinto y Arpegios</option>
+              <option value="exercise">🔥 Ejercicios de Digitación y Agilidad (Spider / Rock)</option>
+              <option value="scale">🪜 Escalas Completas Nota por Nota</option>
+            </select>
+          </div>
+
+          <div class="acad-ctrl-box" id="acad-phrase-wrap">
+            <label>2 · Selecciona la Frase o Requinto</label>
+            <select id="req-lesson" onchange="loadLesson(this.value)">
+              <option value="bolero_lamento">Lamento en Re Menor (con adorno en traste 1)</option>
+              <option value="arp_continuo">Arpegio Circular en Re Menor (Cuerdas abiertas)</option>
+              <option value="vals_cromatico">Vals Cromático Descendente</option>
+              <option value="requinto_clasico">Introducción de Requinto Tradicional</option>
+            </select>
+          </div>
+
+          <div class="acad-ctrl-box" id="acad-exercise-wrap" style="display:none">
+            <label>2 · Ejercicio para Mover Todos los Dedos (Estilo Rock)</label>
+            <select id="req-exercise" onchange="loadExercise(this.value)">
+              <option value="spider_1234">🕷️ Araña Clásica 1-2-3-4 (De 6ª a 1ª cuerda recorriendo trastes)</option>
+              <option value="spider_1324">⚡ Independencia Rock 1-3-2-4 (Destrabar anular y meñique)</option>
+              <option value="spider_4321">🔥 Descenso Cuádruple 4-3-2-1 (Fuerza en meñique de 1ª a 6ª)</option>
+              <option value="crab_diagonal">🦀 El Cangrejo Diagonal (1-2-3-4 avanzando 1 traste por cuerda)</option>
+              <option value="string_skip">🎸 Salto de Cuerdas Rock (String Skipping 6ª-4ª-5ª-3ª-4ª-2ª)</option>
+              <option value="neoclassical_pedal">🚀 Pedal Neoclásico Rock (Estiramiento 1-2-4 en 1ª y 2ª cuerda)</option>
+            </select>
+          </div>
+
+          <div class="acad-ctrl-box" id="acad-scale-root-box" style="display:none">
+            <label>2 · Tónica de la Escala</label>
+            <select id="acad-sc-root" onchange="buildScaleSteps()"></select>
+          </div>
+
+          <div class="acad-ctrl-box" id="acad-scale-type-box" style="display:none">
+            <label>3 · Tipo de Escala</label>
+            <select id="acad-sc-type" onchange="buildScaleSteps()">
+              <option value="mharm">Menor Armónica (Clásica de Requinto)</option>
+              <option value="m">Menor Natural</option>
+              <option value="M">Mayor Natural</option>
+              <option value="pentm">Pentatónica Menor</option>
+              <option value="dorian">Modo Dórico</option>
+              <option value="phrygian">Modo Frigio</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Panel Maestro con Micrófono en Vivo -->
+        <div class="mic-teacher-panel" id="mic-teacher-panel" hidden>
+          <div class="mic-badge-live">
+            <span>🎙️ Maestro Escuchando:</span>
+            <span id="mic-detected-note" style="background:var(--p);padding:4px 12px;border-radius:8px;color:var(--a);font-size:16px">—</span>
+            <small class="m" id="mic-detected-hz">(Toca la nota indicada en tu guitarra)</small>
+          </div>
+          <div id="mic-feedback-msg" style="font-weight:700;color:var(--t);font-size:13px">
+            🎯 Objetivo: Toca <b id="mic-target-lbl" style="color:var(--a)">Re</b> para avanzar automáticamente
+          </div>
+        </div>
+
+        <div class="wrap" style="align-items:center;margin-bottom:14px;gap:16px">
+          <div class="step-note-box">
+            <div class="m" style="text-transform:uppercase;font-size:10.5px">Nota Actual</div>
+            <div class="big-note" id="req-curr-note">Re</div>
+            <div id="req-curr-fret" style="font-weight:700;font-size:13px">Cuerda 1 · Traste 10</div>
+            <div id="req-curr-finger" class="m">Dedo sugerido: 3</div>
+          </div>
+          <div style="flex:1">
+            <h4 id="req-title" style="color:var(--a);margin-bottom:4px;font-size:17px">Lamento en Re Menor</h4>
+            <p id="req-desc" class="m" style="margin:0 0 8px"></p>
+            <div id="req-steps-list" class="wrap"></div>
+          </div>
+        </div>
+
+        <div class="fret-board" id="req-fretboard"></div>
+      </section>
+
+      <!-- Círculo Armónico de Quintas Interactivo con Instructivo, Recomendaciones y Visor de Pisada -->
+      <section class="card">
+        <div style="margin-bottom:12px">
+          <h2>⭕ Círculo Armónico de Quintas Interactivo, Guía y Visor de Pisada</h2>
+          <p class="m" style="margin:0">Haz clic en cualquier acorde del círculo o de las recomendaciones para escuchar su sonoridad, descubrir su familia armónica y ver su pisada en Guitarra, Piano y Bajo.</p>
+        </div>
+
+        <div class="circle-fifths-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start">
+          <div style="text-align:center">
+            <svg id="circle-fifths" style="width:305px;height:305px;margin:0 auto;display:block" viewBox="0 0 320 320"></svg>
+          </div>
+
+          <div id="cf-advisor-panel" style="display:flex;flex-direction:column;gap:12px"></div>
+
+          <!-- Visor de Pisada integrado en el Círculo de Quintas -->
+          <div style="background:var(--p2);border:1px solid var(--brd);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+              <h3 style="margin:0">Visor de Pisada (Círculo)</h3>
+              <div class="hdr-nav">
+                <button class="tab-btn active" id="cf-ti-gt" onclick="setCfInst('guitar')" style="padding:4px 10px;font-size:12px">Guitarra</button>
+                <button class="tab-btn" id="cf-ti-pn" onclick="setCfInst('piano')" style="padding:4px 10px;font-size:12px">Piano</button>
+                <button class="tab-btn" id="cf-ti-bs" onclick="setCfInst('bass')" style="padding:4px 10px;font-size:12px">Bajo</button>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline">
+              <div id="cf-inst-title" style="font-size:22px;font-weight:800;color:var(--a);font-family:Georgia,serif">Rem</div>
+              <div id="cf-inst-notes" class="m">Re · Fa · La</div>
+            </div>
+            <div id="cf-inst-panel" style="min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:rgba(0,0,0,0.16);border:1px solid var(--brd);border-radius:10px;padding:10px"></div>
+            <div id="cf-guitar-alt-bar" style="display:flex;justify-content:space-between;align-items:center;background:var(--p);padding:6px 10px;border-radius:8px;border:1px solid var(--brd)">
+              <button class="b ghost" onclick="cycleCfGuitarVoicing(-1)" style="padding:2px 8px">◀ Anterior</button>
+              <span id="cf-guitar-alt-lbl" style="font-size:11.5px;font-weight:700;color:var(--t)">Posición 1/1</span>
+              <button class="b on" onclick="cycleCfGuitarVoicing(1)" style="padding:2px 9px">🔄 Pisada Alterna ▶</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+

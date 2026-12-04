@@ -1,0 +1,331 @@
+/* =========================================================================
+   HOME / STUDIO HUB (WORKFLOW-HIERARCHICAL, CLEAN & MINIMALIST)
+   ========================================================================= */
+.home-hub {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 1120px;
+  padding-top: 8px;
+}
+
+.home-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--brd);
+}
+
+.home-intro-copy {
+  max-width: 62ch;
+}
+
+.home-intro h2 {
+  font-size: 1.75rem;
+  line-height: 1.18;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--t);
+  margin: 0 0 8px;
+}
+
+.home-intro p {
+  margin: 0;
+  color: var(--m);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.home-intro-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.home-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--a);
+  color: var(--a-fg);
+  border: 1px solid var(--a);
+  border-radius: 9px;
+  padding: 9px 16px;
+  font-size: 0.84375rem;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.home-cta-primary:hover {
+  background: var(--a-hover);
+  border-color: var(--a-hover);
+}
+
+.home-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--p);
+  color: var(--t);
+  border: 1px solid var(--brd-strong);
+  border-radius: 9px;
+  padding: 9px 15px;
+  font-size: 0.84375rem;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.home-cta-secondary:hover {
+  background: var(--p2);
+  border-color: var(--a);
+}
+
+/* Section wrapper with clear vertical rhythm */
+.hub-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hub-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hub-section-head h3 {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--m);
+}
+
+/* Featured 2-column primary composition workspaces */
+.hub-featured-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.hub-featured-item {
+  background: var(--p);
+  border: 1px solid var(--brd);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.hub-featured-item:hover {
+  border-color: var(--a);
+  transform: translateY(-2px);
+}
+
+.hub-featured-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.hub-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--a-soft);
+  color: var(--a);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hub-featured-item h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--t);
+  margin: 0 0 4px;
+}
+
+.hub-featured-item p {
+  margin: 0;
+  color: var(--m);
+  font-size: 0.84375rem;
+  line-height: 1.5;
+}
+
+.hub-featured-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid var(--brd);
+  font-size: 0.78125rem;
+  font-weight: 600;
+  color: var(--a);
+}
+
+.hub-meta-tags {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  color: var(--m);
+  font-weight: 500;
+}
+
+/* Practice & theory compact 3-column list container */
+.hub-practice-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--p);
+  border: 1px solid var(--brd);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.hub-practice-item {
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--brd);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.hub-practice-item:last-child {
+  border-right: none;
+}
+
+.hub-practice-item:hover {
+  background: var(--p2);
+}
+
+.hub-practice-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.hub-practice-head svg {
+  color: var(--a);
+  flex-shrink: 0;
+}
+
+.hub-practice-item h4 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--t);
+  margin: 0;
+}
+
+.hub-practice-item p {
+  margin: 0;
+  color: var(--m);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.hub-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78125rem;
+  font-weight: 600;
+  color: var(--a);
+}
+
+/* Live tools slim horizontal utility strip */
+.hub-live-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hub-live-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: var(--rail);
+  border: 1px solid var(--brd);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.hub-live-btn:hover {
+  background: var(--p);
+  border-color: var(--a);
+}
+
+.hub-live-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.hub-live-left svg {
+  color: var(--a);
+  flex-shrink: 0;
+}
+
+.hub-live-btn h4 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--t);
+  margin: 0 0 2px;
+}
+
+.hub-live-btn p {
+  margin: 0;
+  font-size: 0.78125rem;
+  color: var(--m);
+}
+
+.hub-arrow {
+  color: var(--m);
+  flex-shrink: 0;
+  transition: transform 140ms ease, color 140ms ease;
+}
+
+.hub-featured-item:hover .hub-arrow,
+.hub-practice-item:hover .hub-arrow,
+.hub-live-btn:hover .hub-arrow {
+  transform: translateX(3px);
+  color: var(--a);
+}
+
+@media (max-width: 900px) {
+  .hub-featured-grid,
+  .hub-practice-list,
+  .hub-live-strip {
+    grid-template-columns: 1fr;
+  }
+  .hub-practice-item {
+    border-right: none;
+    border-bottom: 1px solid var(--brd);
+  }
+  .hub-practice-item:last-child {
+    border-bottom: none;
+  }
+}

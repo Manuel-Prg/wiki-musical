@@ -1,0 +1,80 @@
+---
+---
+
+<!-- =========================================================================
+     MODAL: 🎛️ AFINADOR INTERACTIVO DE BARRA (GUITARRA Y BAJO + MICRÓFONO)
+     ========================================================================= -->
+<div class="wizard-backdrop" id="tuner-modal" hidden>
+  <div class="wizard-modal" style="max-width:580px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h2 style="margin:0;color:var(--a)">🎛️ Afinador de Estudio (Guitarra y Bajo)</h2>
+      <button class="b ghost" onclick="closeTunerModal()">✕</button>
+    </div>
+
+    <!-- Selector de Instrumento del Afinador: Guitarra vs Bajo -->
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <button class="b on" id="tun-mode-gt" onclick="setTunerInstrumentMode('guitar')" style="flex:1;padding:9px;font-size:14px">🎸 Afinador de Guitarra</button>
+      <button class="b" id="tun-mode-bs" onclick="setTunerInstrumentMode('bass')" style="flex:1;padding:9px;font-size:14px">🎸 Afinador de Bajo</button>
+    </div>
+
+    <!-- Selector de Afinación (Estándar por defecto) y timbre de referencia -->
+    <div class="form-grid" style="margin:8px 0 12px">
+      <div class="form-field">
+        <label>Afinación Objetivo (Estándar por default):</label>
+        <select id="tuner-preset-select" onchange="onTunerPresetChange(this.value)"></select>
+      </div>
+      <div class="form-field">
+        <label>Sonido de Referencia al Escuchar:</label>
+        <select id="tuner-ref-voice">
+          <option value="nylon">Guitarra Acústica / Nylon Realista</option>
+          <option value="steel">Guitarra Acústica Cuerdas de Acero</option>
+          <option value="clean">Guitarra Eléctrica Limpia</option>
+          <option value="bass">Bajo Eléctrico Profundo</option>
+          <option value="epiano">Diapasón / Piano</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Pantalla Central y Barra de Afinación -->
+    <div style="background:var(--p2);border:1px solid var(--brd);border-radius:12px;padding:14px;text-align:center">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--m)">
+        <span>♭ Bemol (Baja / Afloja)</span>
+        <span id="tuner-status-pill" style="font-weight:800;color:var(--a)">Selecciona una cuerda o activa el micrófono</span>
+        <span>♯ Sostenido (Alta / Aprieta)</span>
+      </div>
+
+      <div style="margin:8px 0 2px">
+        <span id="tuner-big-note" style="font:800 44px/1 Georgia,serif;color:var(--t)">—</span>
+        <div id="tuner-freq-readout" class="m" style="font-size:13px;margin-top:4px">0.0 Hz · 0 cents</div>
+      </div>
+
+      <div class="tuner-bar-wrap">
+        <div class="tuner-center-line"></div>
+        <div class="tuner-needle" id="tuner-needle"></div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--m)">
+        <span>-50 cents</span>
+        <span>-25c</span>
+        <span style="color:var(--g);font-weight:800">0 (Afinado)</span>
+        <span>+25c</span>
+        <span>+50 cents</span>
+      </div>
+    </div>
+
+    <!-- Botones de Cuerdas para Escuchar Referencia o Fijar Cuerda -->
+    <div style="margin-top:14px">
+      <div class="m" style="margin-bottom:6px;font-weight:700;color:var(--t)">🔊 Haz clic en cualquier cuerda para escuchar su tono de referencia:</div>
+      <div class="wrap" id="tuner-strings-row" style="gap:8px"></div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding-top:12px;border-top:1px solid var(--brd)">
+      <div class="wrap">
+        <button class="b green" id="btn-tuner-mic" onclick="toggleTunerMic()">🎙️ Conectar Micrófono para Afinar</button>
+        <button class="b" onclick="playAllTunerStringsArp()">🔊 Escuchar Todas las Cuerdas</button>
+      </div>
+      <button class="b ghost" onclick="closeTunerModal()">Cerrar</button>
+    </div>
+  </div>
+</div>
+

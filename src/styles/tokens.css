@@ -1,0 +1,56 @@
+/* =========================================================================
+   THEME TOKENS: FRESH STUDIO LIGHT (DEFAULT) & NEUTRAL GRAPHITE DARK
+   ========================================================================= */
+:root,
+html[data-theme="light"] {
+  --bg: #f7f7f5;
+  --rail: #eff0ec;
+  --p: #ffffff;
+  --p2: #f2f3f0;
+  --p3: #e7e9e4;
+  --t: #14191f;
+  --m: #5a6470;
+  --a: #0d8a72;
+  --a-hover: #0a735f;
+  --a-soft: rgba(13, 138, 114, 0.10);
+  --a-fg: #ffffff;
+  --r: #dc2626;
+  --g: #15803d;
+  --b: #0284c7;
+  --brd: rgba(15, 23, 28, 0.09);
+  --brd-strong: rgba(15, 23, 28, 0.16);
+  --canvas-bg: radial-gradient(circle at 50% 45%, #ffffff 0%, #f1f2ee 100%);
+  --shadow: 0 1px 2px rgba(15, 23, 28, 0.04);
+  --shadow-lg: 0 14px 36px rgba(15, 23, 28, 0.10);
+  --focus-ring: 0 0 0 3px rgba(13, 138, 114, 0.24);
+  --sidebar-w: 244px;
+  --topbar-h: 56px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+html[data-theme="dark"] {
+  --bg: #111317;
+  --rail: #15181e;
+  --p: #181c23;
+  --p2: #20252f;
+  --p3: #29303d;
+  --t: #f1f4f8;
+  --m: #939eab;
+  --a: #2dd4bf;
+  --a-hover: #5eead4;
+  --a-soft: rgba(45, 212, 191, 0.12);
+  --a-fg: #071916;
+  --r: #f87171;
+  --g: #34d399;
+  --b: #38bdf8;
+  --brd: rgba(241, 244, 248, 0.09);
+  --brd-strong: rgba(241, 244, 248, 0.16);
+  --canvas-bg: radial-gradient(circle at 50% 45%, #181c23 0%, #0e1014 100%);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.45);
+  --focus-ring: 0 0 0 3px rgba(45, 212, 191, 0.26);
+}

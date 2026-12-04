@@ -1,0 +1,29 @@
+---
+---
+
+<!-- =========================================================================
+     BARRA INFERIOR EXCLUSIVA DE LA ACADEMIA DE REQUINTO (MÓDULO 3)
+     ========================================================================= -->
+<div id="acad-tr" hidden>
+  <div class="wrap" style="gap:10px">
+    <button class="b hot" id="req-auto" onclick="reqToggleAuto()" style="min-width:150px;font-size:13.5px">▶ Play Requinto</button>
+    <button class="b" onclick="reqPrev()">◀ Nota Anterior</button>
+    <button class="b on" onclick="reqPlayCurrent()">🔊 Tocar Nota</button>
+    <button class="b" onclick="reqNext()">Siguiente Nota ▶</button>
+  </div>
+
+  <div class="wrap" style="gap:14px">
+    <label class="m">BPM (Metrónomo):
+      <input type="range" id="acad-bpm" min="40" max="200" value="90" oninput="S.bpm=+this.value;$('acad-bv').textContent=this.value;$('bpm').value=this.value;$('bv').textContent=this.value" style="width:95px;vertical-align:middle">
+      <b id="acad-bv" style="color:var(--t)">90</b>
+    </label>
+
+    <label class="m">Afinación:
+      <select id="acad-tun" onchange="S.tuning=this.value;vc={};renderAllViews()"></select>
+    </label>
+
+    <label class="m"><input type="checkbox" id="acad-ck" checked> Click</label>
+    <label class="m"><input type="checkbox" id="acad-cs" checked> Audio</label>
+  </div>
+</div>
+

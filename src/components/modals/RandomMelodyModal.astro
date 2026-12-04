@@ -1,0 +1,65 @@
+---
+---
+
+<!-- =========================================================================
+     MODAL: 🎲 GENERADOR DE MELODÍA RANDOM (MÓDULO 1)
+     ========================================================================= -->
+<div class="wizard-backdrop" id="random-melody-modal" hidden>
+  <div class="wizard-modal" style="max-width:520px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h2 style="margin:0;color:var(--a)">🎲 ¿Seguro que quieres generar una melodía random?</h2>
+      <button class="b ghost" onclick="closeRandomMelodyModal()">✕</button>
+    </div>
+    <p class="m" style="margin:0 0 12px">
+      El lienzo generará una estructura completa con progresiones armónicamente conectadas. Siempre podrás regresar a tu estado actual con el botón <b>↩️ Back</b>.
+    </p>
+
+    <div class="form-grid">
+      <div class="form-field" style="grid-column:1 / -1">
+        <label>Estilo Musical / Atmósfera:</label>
+        <select id="rnd-style" onchange="onRndStylePresetChange(this.value)">
+          <option value="bolero">🌹 Bolero Trágico y Romántico (Lamento, disminuidos y dominantes)</option>
+          <option value="teatral">🎭 Rock Teatral / Cabaret Oscuro (Tensión dramática, menor armónica)</option>
+          <option value="pop">✨ Pop / Indie Melancólico (Arpegios hipnóticos y apertura emocional)</option>
+          <option value="jazz">🎷 Jazz Nocturno (ii7 – V7 – Imaj7 / Séptimas y novenas)</option>
+          <option value="rock">⚡ Rock Alternativo (Cortes modales y acordes de potencia)</option>
+          <option value="random">🎲 Puramente al Azar (Sorpresa armónica coherente)</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label>Tonalidad Inicial:</label>
+        <select id="rnd-root">
+          <option value="-1">🎲 Al Azar</option>
+          <option value="2" selected>Re (D)</option>
+          <option value="9">La (A)</option>
+          <option value="4">Mi (E)</option>
+          <option value="0">Do (C)</option>
+          <option value="7">Sol (G)</option>
+          <option value="5">Fa (F)</option>
+          <option value="11">Si (B)</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label>Tempo Sugerido (BPM):</label>
+        <input type="number" id="rnd-bpm" min="45" max="200" value="88">
+      </div>
+
+      <div class="form-field" style="grid-column:1 / -1">
+        <label>Arquitectura de la Canción:</label>
+        <select id="rnd-arch">
+          <option value="full">Canción Completa (Intro 1 + Verso 1 + Coro 1 + Verso 2)</option>
+          <option value="parallel" selected>Completa + 2do Instrumento en Paralelo en Verso 1</option>
+          <option value="vc">Esencial (Verso 1 + Coro 1)</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid var(--brd)">
+      <button class="b ghost" onclick="closeRandomMelodyModal()">Cancelar</button>
+      <button class="b hot" onclick="confirmGenerateRandomMelody()">🎲 Sí, Generar Melodía Ahora</button>
+    </div>
+  </div>
+</div>
+

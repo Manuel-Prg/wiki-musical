@@ -1,0 +1,49 @@
+---
+---
+
+<!-- =========================================================================
+     FULLSCREEN REHEARSAL MODE
+     ========================================================================= -->
+<div id="rh" hidden>
+  <div id="rh-box">
+    <div class="rh-top">
+      <button class="b" onclick="closeRh()">✕ <span id="rh-exit">Salir</span></button>
+      <button class="b hot" id="rpb" onclick="rhTogglePlay()" style="font-size:16px;min-width:110px">▶ Play</button>
+      <div class="rh-metro">
+        <button class="b" onclick="bpmAdj(-5)">−</button>
+        <div class="rh-bpm"><b id="rbv">90</b><small>BPM</small></div>
+        <button class="b" onclick="bpmAdj(5)">+</button>
+        <input type="range" id="rh-bpm-range" min="40" max="220" value="90" oninput="rhSetBpm(+this.value)">
+        <button class="b" id="rh-click" onclick="rhToggleClick()">🔔 Click</button>
+        <button class="b" id="rh-audio" onclick="rhToggleAudio()">🔊 Audio</button>
+        <button class="b" id="rh-drum-btn" onclick="openDrumModal()" title="Caja de Ritmos en Loop">🥁 Ritmo: OFF</button>
+        <span id="rdots"></span>
+      </div>
+      <div class="big" id="rhn"></div>
+      <div class="rh-next" id="rhx"></div>
+      <div class="rh-tools">
+        <button class="b on" id="rh-karaoke-btn" onclick="rhToggleKaraokeBar()">🎤 Karaoke</button>
+        <button class="b" id="rh-loop" onclick="rhToggleLoopSection()">🔁 Repetir sección</button>
+        <div class="rh-pop-wrap">
+          <button class="b" id="rh-panels-btn" onclick="rhTogglePanelMenu(event)">👁 Paneles</button>
+          <div class="rh-menu" id="rh-menu" hidden></div>
+        </div>
+        <button class="b ghost" onclick="rhZoom(-0.1)" title="Zoom −">🔍−</button>
+        <b id="rh-zv" style="min-width:42px;text-align:center">100%</b>
+        <button class="b ghost" onclick="rhZoom(0.1)" title="Zoom +">🔍+</button>
+        <button class="b ghost" onclick="rhFullscreen()" title="Pantalla completa">⛶</button>
+      </div>
+    </div>
+    <div class="rh-struct" id="rhs"></div>
+    <!-- Barra de Karaoke para la Banda en Modo Ensayo -->
+    <div class="rh-karaoke-bar" id="rh-karaoke-bar">
+      <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:0">
+        <span style="background:var(--a);color:#120f0d;font-weight:800;font-size:11px;padding:3px 8px;border-radius:6px;white-space:nowrap">🎤 KARAOKE</span>
+        <div class="rh-k-now" id="rh-karaoke-now" style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">♪ (Escribe la letra en Guitar Suite con el botón 🎤)</div>
+      </div>
+      <div class="rh-k-next" id="rh-karaoke-next">Sigue: —</div>
+    </div>
+    <div class="rh-grid" id="rhg"></div>
+  </div>
+</div>
+

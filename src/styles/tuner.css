@@ -1,0 +1,56 @@
+/* Tuner Bar Meter Styles */
+.tuner-bar-wrap{
+  position:relative;
+  height:36px;
+  background:linear-gradient(90deg,rgba(217,89,64,0.25) 0%,rgba(216,155,60,0.22) 35%,rgba(70,184,129,0.35) 50%,rgba(216,155,60,0.22) 65%,rgba(217,89,64,0.25) 100%);
+  border:1.5px solid var(--brd);
+  border-radius:18px;
+  margin:14px 0 8px;
+  overflow:hidden;
+}
+.tuner-center-line{
+  position:absolute;
+  left:50%;
+  top:0;
+  bottom:0;
+  width:3px;
+  background:var(--g);
+  transform:translateX(-50%);
+  z-index:2;
+}
+.tuner-needle{
+  position:absolute;
+  top:3px;
+  bottom:3px;
+  width:12px;
+  border-radius:99px;
+  background:var(--a);
+  left:50%;
+  transform:translateX(-50%);
+  transition:left .08s ease-out,background .15s;
+  box-shadow:0 0 12px rgba(0,0,0,0.6);
+  z-index:3;
+}
+.tuner-string-btn{
+  flex:1;
+  min-width:74px;
+  padding:10px 8px;
+  border-radius:10px;
+  background:var(--p2);
+  border:1.5px solid var(--brd);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+  cursor:pointer;
+  transition:.15s;
+}
+.tuner-string-btn:hover,.tuner-string-btn.active{
+  border-color:var(--a);
+  background:var(--p3);
+}
+.tuner-string-btn.tuned{
+  border-color:var(--g);
+  box-shadow:0 0 0 1px var(--g);
+}
+

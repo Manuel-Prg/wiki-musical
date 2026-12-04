@@ -1,0 +1,175 @@
+---
+---
+
+  <!-- =====================================================================
+       MÓDULO 5: GUITAR SUITE (COMPOSICIÓN ESTILO GUITAR PRO + SPLIT 3/4 LLM)
+       ===================================================================== -->
+  <div class="tab-pane" id="pane-gsuite">
+    <div class="gs-layout" id="gs-main-layout">
+      <!-- ZONA PRINCIPAL DE COMPOSICIÓN (4/4 POR DEFECTO, PASA A 3/4 AL ACTIVAR EL BOTÓN LLM) -->
+      <div class="card" style="padding:12px">
+        <!-- Cabecera Superior de Guitar Suite -->
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+          <div class="wrap" style="gap:10px">
+            <h2 style="margin:0">🎼 Guitar Suite · Estudio de Tablatura</h2>
+            <input type="text" id="gs-title-in" value="Depresivos Anónimos - Demo" oninput="GS.title=this.value;renderGuitarSuiteSheet()" placeholder="Título de la Pieza" style="font-weight:700;width:210px">
+            <button class="b ghost" onclick="gsToggleFretboardDrawer()" id="gs-fb-toggle-btn">🎸 Ocultar/Mostrar Diapasón</button>
+          </div>
+          <div class="wrap" style="gap:6px">
+            <button class="b green" onclick="$('gs-midi-in').click()" title="Importar archivo MIDI (.mid / .midi) y convertirlo automáticamente en Tablatura">🎹 Importar MIDI (.mid)</button>
+            <input type="file" id="gs-midi-in" accept=".mid,.midi" style="display:none" onchange="gsImportMidiFile(event)">
+            <button class="b" onclick="gsExportMidiFile()" title="Exportar esta tablatura como archivo MIDI estándar (.mid)">📤 Exportar .MID</button>
+            <button class="b" onclick="gsLoadDemoTab()">✨ Demo</button>
+            <button class="b ghost" style="color:var(--r)" onclick="gsResetBlankTab()">🧹 Limpiar</button>
+            <button class="b ghost" id="gs-top-llm-btn" onclick="toggleGsLlmSplit()" title="Mostrar / Ocultar Maestro Musical IA" style="padding:5px 9px;font-size:14px">🤖</button>
+          </div>
+        </div>
+
+        <!-- Diapasón / Piano Interactivo Plegable para introducir notas con clic -->
+        <div id="gs-fretboard-drawer">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:8px">
+            <div class="wrap" style="gap:8px">
+              <div class="hdr-nav" style="padding:2px">
+                <button class="tab-btn active" id="gs-in-fret" onclick="gsSetInputView('fretboard')" style="padding:3px 10px;font-size:12px">🎸 Diapasón</button>
+                <button class="tab-btn" id="gs-in-piano" onclick="gsSetInputView('piano')" style="padding:3px 10px;font-size:12px">🎹 Piano</button>
+              </div>
+              <span class="m" id="gs-input-hint" style="font-weight:700;color:var(--a)">Pasa el cursor para previsualizar la nota y haz clic para pisarla (solo se muestran las notas activas)</span>
+            </div>
+            <span class="m" id="gs-Selected-info" style="font-weight:800;color:var(--t)">Compás 1 · Paso 1 · Cuerda 1ª</span>
+          </div>
+          <div class="gs-fretboard-wrap" id="gs-fretboard"></div>
+        </div>
+
+        <!-- MESA DE TRABAJO ESTILO GUITAR PRO: PALETA IZQUIERDA + HOJA DE TABLATURA + INSPECTOR DERECHO -->
+        <div class="gp-workbench">
+          <!-- 1. Paleta Izquierda de Notación y Articulaciones -->
+          <div class="gp-left-palette">
+            <small class="m" style="font-size:9px;font-weight:800">FIGURA</small>
+            <button class="gp-tool-btn" id="gs-d-4" onclick="gsSetStepDuration(4)" title="Redonda (4 tiempos)">𝅝</button>
+            <button class="gp-tool-btn" id="gs-d-2" onclick="gsSetStepDuration(2)" title="Blanca (2 tiempos)">𝅗𝅥</button>
+            <button class="gp-tool-btn" id="gs-d-1" onclick="gsSetStepDuration(1)" title="Negra (1 tiempo)">♩</button>
+            <button class="gp-tool-btn on" id="gs-d-0.5" onclick="gsSetStepDuration(0.5)" title="Corchea (1/2 tiempo)">♪</button>
+            <button class="gp-tool-btn" id="gs-d-0.25" onclick="gsSetStepDuration(0.25)" title="Semicorchea (1/4 tiempo)">♬</button>
+
+            <div class="gp-pal-sep"></div>
+            <small class="m" style="font-size:9px;font-weight:800">TÉCNICA</small>
+            <button class="gp-tool-btn" id="gs-art-x" onclick="gsToggleArticulation('x')" title="Nota Muerta / Muteada (X)">✕</button>
+            <button class="gp-tool-btn" id="gs-art-ghost" onclick="gsToggleArticulation('ghost')" title="Nota Fantasma ( )">(n)</button>
+            <button class="gp-tool-btn" id="gs-art-pm" onclick="gsToggleArticulation('pm')" title="Palm Mute (P.M.)">P.M.</button>
+            <button class="gp-tool-btn" id="gs-art-slide" onclick="gsToggleArticulation('slide')" title="Slide (/)" style="font-style:italic">/</button>
+            <button class="gp-tool-btn" id="gs-art-vib" onclick="gsToggleArticulation('vib')" title="Vibrato (~)">〰</button>
+
+            <div class="gp-pal-sep"></div>
+            <small class="m" style="font-size:9px;font-weight:800">EDICIÓN</small>
+            <button class="gp-tool-btn" onclick="gsPromptChordName()" title="Poner nombre de acorde arriba del pulso (ej. Dm, F5, A7)"><b>Ac</b></button>
+            <button class="gp-tool-btn" onclick="gsOpenLyricEditorModal()" title="Escribir o editar la Letra del compás para Karaoke">🎤</button>
+            <button class="gp-tool-btn" onclick="gsInsertChordFromSelected()" title="Estampar acorde actual en la columna">🎸</button>
+            <button class="gp-tool-btn" onclick="gsAddMeasure()" title="Añadir Compás (+)">＋M</button>
+            <button class="gp-tool-btn" onclick="gsRemoveLastMeasure()" title="Quitar último Compás (-)">－M</button>
+            <button class="gp-tool-btn" style="color:var(--r)" onclick="gsClearSelectedStep()" title="Borrar nota / paso (Supr)">🗑️</button>
+          </div>
+
+          <!-- 2. Hoja Central Continua de Tablatura (T A B de izquierda a derecha separada por compases) -->
+          <div class="gp-sheet-viewport" id="gs-sheet-viewport">
+            <div class="gp-page-sheet" id="gs-sheet-page"></div>
+          </div>
+
+          <!-- 3. Inspector Derecho (TRACK / SOUND / INTERPRETATION como en Guitar Pro) -->
+          <div class="gp-right-inspector">
+            <div class="gp-insp-sec">
+              <div class="gp-insp-title">Pista Activa (Track)</div>
+              <label class="m">Nombre de Pista:
+                <input type="text" id="gs-track-name-in" value="E.Guitar I" oninput="gsUpdateActiveTrackMeta()" style="width:100%;margin-top:3px">
+              </label>
+              <label class="m">Compases por renglón:
+                <select id="gs-bars-per-row" onchange="GS.barsPerRow=+this.value;renderGuitarSuiteSheet()" style="width:100%;margin-top:3px">
+                  <option value="2">2 Compases por línea</option>
+                  <option value="3" selected>3 Compases por línea</option>
+                  <option value="4">4 Compases por línea</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="gp-insp-sec">
+              <div class="gp-insp-title">Sonido & Notación</div>
+              <label class="m">Timbre RSE / Synth:
+                <select id="gs-inst-sel" onchange="GS.inst=this.value;gsUpdateActiveTrackMeta()" style="width:100%;margin-top:3px">
+                  <option value="nylon">Guitarra Nylon / Requinto</option>
+                  <option value="steel">Guitarra Acústica Acero</option>
+                  <option value="clean">Guitarra Eléctrica Limpia</option>
+                  <option value="chorus">Guitarra 12 Cuerdas Chorus</option>
+                  <option value="tremolo">Guitarra Trémolo Bolero</option>
+                  <option value="drive">Guitarra Overdrive</option>
+                  <option value="grand">Piano de Cola</option>
+                  <option value="bass">Bajo Eléctrico</option>
+                </select>
+              </label>
+              <label class="m">Afinación:
+                <div id="gs-insp-tuning-lbl" style="font-weight:800;color:var(--t);margin-top:2px">E A D G B E</div>
+              </label>
+            </div>
+
+            <div class="gp-insp-sec">
+              <div class="gp-insp-title">Interpretación</div>
+              <label class="m">Estilo de ejecución:
+                <select id="gs-play-style" onchange="GS.playStyle=this.value" style="width:100%;margin-top:3px">
+                  <option value="pick">Púa / Pick</option>
+                  <option value="finger">Dedos / Arpegio Cálido</option>
+                </select>
+              </label>
+              <div class="wrap" style="justify-content:space-between;margin-top:4px">
+                <button class="b" style="flex:1" onclick="gsAddStepToMeasure(GS.selM)">+ Pulso</button>
+                <button class="b" style="flex:1" onclick="gsRemoveStepFromMeasure(GS.selM)">- Pulso</button>
+              </div>
+              <button class="b" style="width:100%;margin-top:4px" onclick="gsOpenLyricEditorModal()" title="Agregar o editar letra del compás seleccionado para el Karaoke del Modo Ensayo">🎤 Editar Letra / Karaoke</button>
+              <button class="b on" style="width:100%;margin-top:4px" onclick="gsSyncFromProgressionTree()" title="Traer cada Pista del Árbol (Pista 1 -> Pista 1, Pista 2 -> Pista 2) automáticamente">🌳 Traer Canción del Árbol</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- DOCK INFERIOR MULTIPISTA ESTILO GUITAR PRO -->
+        <div class="gp-tracks-dock" id="gs-tracks-dock"></div>
+      </div>
+
+      <!-- ZONA DERECHA 1/4: APARTADO MODULAR PARA EL LLM (SE MUESTRA AL ACTIVAR EL BOTÓN 3/4) -->
+      <aside class="gs-llm-aside" id="gs-llm-aside">
+        <div class="ai-chat-header" style="justify-content:space-between">
+          <span>🤖 Maestro Musical IA (Tablatura)</span>
+          <div class="wrap" style="gap:4px">
+            <button class="b" onclick="openKnowledgeLibraryModal()" style="padding:2px 8px;font-size:11px">📚 Libros</button>
+            <button class="b ghost" onclick="toggleGsLlmSplit()" style="padding:2px 7px">✕</button>
+          </div>
+        </div>
+        <div style="padding:10px 12px;background:var(--p2);border-bottom:1px solid var(--brd);display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <label class="m" style="font-size:11px;font-weight:700">Modelo Local (Ollama Opcional):</label>
+            <select id="gs-llm-model" style="font-size:11.5px;padding:3px 6px">
+              <option value="qwen2.5:7b">qwen2.5:7b (Recomendado 6GB VRAM)</option>
+              <option value="qwen2.5-coder:7b">qwen2.5-coder:7b (JSON Rápido)</option>
+              <option value="gemma2:9b">gemma2:9b (Equilibrado)</option>
+              <option value="llama3.1:8b">llama3.1:8b (Creativo)</option>
+              <option value="qwen2.5:14b">qwen2.5:14b (Híbrido GPU+RAM)</option>
+            </select>
+          </div>
+          <input type="text" id="gs-llm-endpoint" value="http://localhost:11434/api/chat" placeholder="Endpoint Ollama" style="font-size:11px;padding:4px 8px">
+          <small class="m" style="font-size:10.5px">Entiende compases, cantidad de acordes, arpegios y consulta tus libros cargados.</small>
+        </div>
+
+        <div class="ai-chat-messages" id="gs-llm-messages">
+          <div class="chat-msg ai">
+            <b>Maestro IA exclusivo de Guitar Suite (Hoja TAB)</b><br>
+            Modifico únicamente tus canales y compases de la tablatura sin alterar el Árbol. Pídeme por ejemplo:<br>
+            • <i>"En el canal 2 compás 4 elimina lo que está ahí y genera un solo de guitarra respetando las notas dominantes"</i><br>
+            • <i>"En el canal 1 compás 2 genera un arpegio oscuro"</i><br>
+            • <i>"En el canal 3 compás 1 y 2 genera una línea de bajo caminante"</i>
+          </div>
+        </div>
+
+        <div class="ai-chat-input-area">
+          <input type="text" id="gs-llm-input" placeholder="Ej: En el canal 2 compás 4 elimina y genera un solo dominante..." onkeypress="if(event.key==='Enter')gsSendModularPrompt()">
+          <button onclick="gsSendModularPrompt()">➔</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
