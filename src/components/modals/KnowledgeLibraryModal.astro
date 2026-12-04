@@ -2,12 +2,12 @@
 ---
 
 <!-- =========================================================================
-     MODAL: 📚 BIBLIOTECA DE LIBROS DE COMPOSICIÓN Y TEORÍA (RAG EN NAVEGADOR)
+     MODAL: <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>BIBLIOTECA DE LIBROS DE COMPOSICIÓN Y TEORÍA (RAG EN NAVEGADOR)
      ========================================================================= -->
 <div class="wizard-backdrop" id="knowledge-library-modal" hidden>
   <div class="wizard-modal" style="max-width:650px">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-      <h2 style="margin:0;color:var(--a)">📚 Biblioteca de Libros del Maestro Musical</h2>
+      <h2 style="margin:0;color:var(--a)"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Biblioteca de Libros del Maestro Musical</h2>
       <button class="b ghost" onclick="closeKnowledgeLibraryModal()">✕</button>
     </div>
     <p class="m" style="margin:0 0 12px">
@@ -15,10 +15,10 @@
     </p>
 
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;background:var(--p2);padding:10px;border-radius:10px;border:1px solid var(--brd)">
-      <button class="b green" onclick="$('kb-files-in').click()">📂 Subir Libros (.txt / .md)</button>
+      <button class="b green" onclick="$('kb-files-in').click()"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Subir Libros (.txt / .md)</button>
       <input type="file" id="kb-files-in" accept=".txt,.md,.json" multiple style="display:none" onchange="importBooksFromFiles(event)">
-      <button class="b on" onclick="toggleAddManualBookBox()">✍️ Pegar Texto de un Libro / PDF</button>
-      <button class="b ghost" onclick="exportKnowledgeLibrary()">💾 Exportar Biblioteca</button>
+      <button class="b on" onclick="toggleAddManualBookBox()"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>Pegar Texto de un Libro / PDF</button>
+      <button class="b ghost" onclick="exportKnowledgeLibrary()"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Exportar Biblioteca</button>
     </div>
 
     <!-- Formulario para pegar texto directo de un libro -->
@@ -27,7 +27,7 @@
       <textarea id="kb-book-content" rows="5" placeholder="Pega aquí el contenido del capítulo, reglas de progresiones, escalas, cadencias..." style="width:100%;background:var(--p);color:var(--t);border:1px solid var(--brd);border-radius:8px;padding:8px;font:12.5px system-ui"></textarea>
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px">
         <button class="b ghost" onclick="toggleAddManualBookBox()">Cancelar</button>
-        <button class="b green" onclick="saveManualBookToLibrary()">➕ Guardar en la Biblioteca</button>
+        <button class="b green" onclick="saveManualBookToLibrary()"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Guardar en la Biblioteca</button>
       </div>
     </div>
 
@@ -35,7 +35,7 @@
     <div id="kb-books-list" style="max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px"></div>
 
     <div style="display:flex;justify-content:flex-end;margin-top:14px;padding-top:10px;border-top:1px solid var(--brd)">
-      <button class="b on" onclick="closeKnowledgeLibraryModal()">✅ Cerrar Biblioteca</button>
+      <button class="b on" onclick="closeKnowledgeLibraryModal()"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Cerrar Biblioteca</button>
     </div>
   </div>
 </div>

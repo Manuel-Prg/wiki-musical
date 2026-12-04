@@ -78,6 +78,6 @@ export const cn=c=>{
 export function setAppTitle(newTitle){
   S.appTitle=newTitle;
   $('app-title-text').textContent=newTitle;
-  document.title=newTitle+' · Power By SkofGzz';
+  document.title=newTitle+' · Power By Manuel-Prg';
   showToast('Nombre actualizado a: '+newTitle);
 }

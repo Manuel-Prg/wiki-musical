@@ -8,11 +8,11 @@
     <div class="card">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
         <div>
-          <h2>🎤 Modo Canto · Clases de Vocalización y Entonación (Estilo Smule)</h2>
-          <p class="m" style="margin:0">Activa tu micrófono, escucha la guía de piano y canta cada sílaba. La barra te mostrará en tiempo real si estás <b>En Tono (🟢 Verde)</b>, <b>Por Debajo (🔵 Azul)</b> o <b>Por Encima (🔴 Rojo)</b>.</p>
+          <h2><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>Modo Canto · Clases de Vocalización y Entonación (Estilo Smule)</h2>
+          <p class="m" style="margin:0">Activa tu micrófono, escucha la guía de piano y canta cada sílaba. La barra te mostrará en tiempo real si estás <b>En Tono (<span class="ui-dot ui-dot-g" aria-hidden="true"></span>Verde)</b>, <b>Por Debajo (<span class="ui-dot ui-dot-b" aria-hidden="true"></span>Azul)</b> o <b>Por Encima (<span class="ui-dot ui-dot-r" aria-hidden="true"></span>Rojo)</b>.</p>
         </div>
         <div class="wrap">
-          <button class="b green" id="voc-mic-btn" onclick="toggleVocalMic()" style="font-size:13.5px;padding:8px 14px">🎙️ Activar Micrófono de Canto</button>
+          <button class="b green" id="voc-mic-btn" onclick="toggleVocalMic()" style="font-size:13.5px;padding:8px 14px"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>Activar Micrófono de Canto</button>
           <button class="b on" id="voc-play-btn" onclick="toggleVocalExercisePlay()" style="font-size:13.5px;padding:8px 14px">▶ Iniciar Ejercicio</button>
         </div>
       </div>
@@ -21,27 +21,27 @@
         <div class="acad-ctrl-box">
           <label>1 · Ejercicio de Canto / Vocalización</label>
           <select id="voc-lesson-sel" onchange="selectVocalExercise(this.value)">
-            <option value="mamemimomu">🗣️ Vocalización Clásica: Ma - Me - Mi - Mo - Mu (5 notas)</option>
-            <option value="doremifasol">🪜 Escala de Entonación: Do - Re - Mi - Fa - Sol - Fa - Mi - Re - Do</option>
-            <option value="arpegio_triada">🎶 Arpegio de Resonancia: Do - Mi - Sol - Mi - Do (1 - 3 - 5 - 3 - 1)</option>
-            <option value="saltos_intervalo">🎯 Precisión de Intervalos: Do - Re - Do - Mi - Do - Fa - Do - Sol</option>
-            <option value="sirena_melancolica">🌙 Lamento Menor (Entonación Expresiva en Re Menor)</option>
-            <option value="tab_karaoke">🎼 Cantar Melodía y Letra de mi Canción (Guitar Suite)</option>
+            <option value="mamemimomu">Vocalización Clásica: Ma - Me - Mi - Mo - Mu (5 notas)</option>
+            <option value="doremifasol">Escala de Entonación: Do - Re - Mi - Fa - Sol - Fa - Mi - Re - Do</option>
+            <option value="arpegio_triada">Arpegio de Resonancia: Do - Mi - Sol - Mi - Do (1 - 3 - 5 - 3 - 1)</option>
+            <option value="saltos_intervalo">Precisión de Intervalos: Do - Re - Do - Mi - Do - Fa - Do - Sol</option>
+            <option value="sirena_melancolica">Lamento Menor (Entonación Expresiva en Re Menor)</option>
+            <option value="tab_karaoke">Cantar Melodía y Letra de mi Canción (Guitar Suite)</option>
           </select>
         </div>
 
         <div class="acad-ctrl-box">
           <label>2 · Tu Registro Vocal (Octava)</label>
           <select id="voc-range-sel" onchange="VOC.octaveShift=+this.value;selectVocalExercise($('voc-lesson-sel').value)">
-            <option value="-12">🎙️ Voz Grave / Masculina (Barítono / Tenor · Do3 - Do4)</option>
-            <option value="0" selected>🎙️ Voz Media / Aguda (Tenor Agudo / Contralto / Soprano · Do4 - Do5)</option>
+            <option value="-12">Voz Grave / Masculina (Barítono / Tenor · Do3 - Do4)</option>
+            <option value="0" selected>Voz Media / Aguda (Tenor Agudo / Contralto / Soprano · Do4 - Do5)</option>
           </select>
         </div>
 
         <div class="acad-ctrl-box">
           <label>3 · Acompañamiento y Velocidad</label>
           <div class="wrap" style="justify-content:space-between;margin-top:4px">
-            <label class="m"><input type="checkbox" id="voc-guide-chk" checked onchange="VOC.playGuide=this.checked"> 🎹 Sonar Piano Guía</label>
+            <label class="m"><input type="checkbox" id="voc-guide-chk" checked onchange="VOC.playGuide=this.checked"> <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/><line x1="15" y1="4" x2="15" y2="20"/><line x1="7" y1="4" x2="7" y2="12" stroke-width="2.5"/><line x1="13" y1="4" x2="13" y2="12" stroke-width="2.5"/></svg>Sonar Piano Guía</label>
             <label class="m">BPM:
               <input type="number" id="voc-bpm-in" min="45" max="160" value="80" onchange="VOC.bpm=+this.value" style="width:62px">
             </label>
@@ -63,7 +63,7 @@
         </div>
 
         <div class="vocal-status-pill" id="voc-pitch-status">
-          🎙️ Activa el micrófono y pulsa Iniciar Ejercicio
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>Activa el micrófono y pulsa Iniciar Ejercicio
         </div>
 
         <div style="display:flex;align-items:center;gap:12px">

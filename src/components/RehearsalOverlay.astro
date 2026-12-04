@@ -14,32 +14,32 @@
         <div class="rh-bpm"><b id="rbv">90</b><small>BPM</small></div>
         <button class="b" onclick="bpmAdj(5)">+</button>
         <input type="range" id="rh-bpm-range" min="40" max="220" value="90" oninput="rhSetBpm(+this.value)">
-        <button class="b" id="rh-click" onclick="rhToggleClick()">🔔 Click</button>
-        <button class="b" id="rh-audio" onclick="rhToggleAudio()">🔊 Audio</button>
-        <button class="b" id="rh-drum-btn" onclick="openDrumModal()" title="Caja de Ritmos en Loop">🥁 Ritmo: OFF</button>
+        <button class="b" id="rh-click" onclick="rhToggleClick()"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Click</button>
+        <button class="b" id="rh-audio" onclick="rhToggleAudio()"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>Audio</button>
+        <button class="b" id="rh-drum-btn" onclick="openDrumModal()" title="Caja de Ritmos en Loop"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="8" rx="9" ry="4"/><path d="M3 8v8c0 2.2 4 4 9 4s9-1.8 9-4V8"/><path d="M8 12v7"/><path d="M16 12v7"/></svg>Ritmo: OFF</button>
         <span id="rdots"></span>
       </div>
       <div class="big" id="rhn"></div>
       <div class="rh-next" id="rhx"></div>
       <div class="rh-tools">
-        <button class="b on" id="rh-karaoke-btn" onclick="rhToggleKaraokeBar()">🎤 Karaoke</button>
-        <button class="b" id="rh-loop" onclick="rhToggleLoopSection()">🔁 Repetir sección</button>
+        <button class="b on" id="rh-karaoke-btn" onclick="rhToggleKaraokeBar()"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>Karaoke</button>
+        <button class="b" id="rh-loop" onclick="rhToggleLoopSection()"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>Repetir sección</button>
         <div class="rh-pop-wrap">
-          <button class="b" id="rh-panels-btn" onclick="rhTogglePanelMenu(event)">👁 Paneles</button>
+          <button class="b" id="rh-panels-btn" onclick="rhTogglePanelMenu(event)"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Paneles</button>
           <div class="rh-menu" id="rh-menu" hidden></div>
         </div>
-        <button class="b ghost" onclick="rhZoom(-0.1)" title="Zoom −">🔍−</button>
+        <button class="b ghost" onclick="rhZoom(-0.1)" title="Zoom −"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>−</button>
         <b id="rh-zv" style="min-width:42px;text-align:center">100%</b>
-        <button class="b ghost" onclick="rhZoom(0.1)" title="Zoom +">🔍+</button>
-        <button class="b ghost" onclick="rhFullscreen()" title="Pantalla completa">⛶</button>
+        <button class="b ghost" onclick="rhZoom(0.1)" title="Zoom +"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>+</button>
+        <button class="b ghost" onclick="rhFullscreen()" title="Pantalla completa"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
       </div>
     </div>
     <div class="rh-struct" id="rhs"></div>
     <!-- Barra de Karaoke para la Banda en Modo Ensayo -->
     <div class="rh-karaoke-bar" id="rh-karaoke-bar">
       <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:0">
-        <span style="background:var(--a);color:#120f0d;font-weight:800;font-size:11px;padding:3px 8px;border-radius:6px;white-space:nowrap">🎤 KARAOKE</span>
-        <div class="rh-k-now" id="rh-karaoke-now" style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">♪ (Escribe la letra en Guitar Suite con el botón 🎤)</div>
+        <span style="background:var(--a);color:#120f0d;font-weight:800;font-size:11px;padding:3px 8px;border-radius:6px;white-space:nowrap"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>KARAOKE</span>
+        <div class="rh-k-now" id="rh-karaoke-now" style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">♪ (Escribe la letra en Guitar Suite con el botón <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>)</div>
       </div>
       <div class="rh-k-next" id="rh-karaoke-next">Sigue: —</div>
     </div>

@@ -7,11 +7,11 @@
   <div class="tab-pane" id="pane-dict">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:16px">
       <section class="card">
-        <h2>🧭 Tonalidad, Escala y Acordes Diatónicos</h2>
+        <h2><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>Tonalidad, Escala y Acordes Diatónicos</h2>
 
         <!-- Buscador Rápido de Acordes con Similitudes -->
         <div class="chord-search-wrap">
-          <label style="font-size:12px;font-weight:700;color:var(--a);display:block;margin-bottom:6px">🔎 Buscador Rápido de Acordes (escribe ej. Dm, Rem, Bm/C, Sol7, Fmaj7):</label>
+          <label style="font-size:12px;font-weight:700;color:var(--a);display:block;margin-bottom:6px"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Buscador Rápido de Acordes (escribe ej. Dm, Rem, Bm/C, Sol7, Fmaj7):</label>
           <input type="text" id="dict-search-in" placeholder="Escribe un acorde para buscar similitudes..." oninput="onDictSearchInput(this.value)" style="width:100%;font-size:14px;padding:8px 12px;background:var(--p)">
           <div class="chord-search-results" id="dict-search-results"></div>
         </div>
@@ -27,7 +27,7 @@
         </div>
         <div class="wrap" id="dia" style="margin-bottom:18px"></div>
 
-        <h3>💾 Biblioteca de Canciones en Navegador</h3>
+        <h3><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Biblioteca de Canciones en Navegador</h3>
         <div class="wrap" style="margin-bottom:10px">
           <input type="text" id="pn" placeholder="Nombre del proyecto" oninput="S.name=this.value" style="flex:1">
           <button class="b on" onclick="save()">Guardar</button>

@@ -232,6 +232,27 @@ html[data-theme="dark"] .b.green {
   align-items: center;
 }
 
+.ui-ico {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+  flex-shrink: 0;
+  margin-right: 4px;
+}
+
+.ui-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.ui-dot-g { background: var(--g); }
+.ui-dot-b { background: var(--b); }
+.ui-dot-r { background: var(--r); }
+
 @media (max-width: 720px) {
   .app-content {
     padding: 14px 14px 28px;

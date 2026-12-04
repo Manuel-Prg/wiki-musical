@@ -7,8 +7,8 @@
 <div id="gs-tr" hidden>
   <div class="wrap" style="gap:10px">
     <button class="b on" id="gs-play-btn" onclick="gsTogglePlay()" style="min-width:135px;font-size:13.5px">▶ Play Tablatura</button>
-    <button class="b on" id="gs-metro-btn" onclick="gsToggleMetronome()" title="Activar/Desactivar Metrónomo">🔔 Metrónomo: ON</button>
-    <button class="b" id="gs-drum-btn" onclick="openDrumModal()" title="Abrir Caja de Ritmos en Loop">🥁 Caja de Ritmos: OFF</button>
+    <button class="b on" id="gs-metro-btn" onclick="gsToggleMetronome()" title="Activar/Desactivar Metrónomo"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Metrónomo: ON</button>
+    <button class="b" id="gs-drum-btn" onclick="openDrumModal()" title="Abrir Caja de Ritmos en Loop"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="8" rx="9" ry="4"/><path d="M3 8v8c0 2.2 4 4 9 4s9-1.8 9-4V8"/><path d="M8 12v7"/><path d="M16 12v7"/></svg>Caja de Ritmos: OFF</button>
     <label class="m">BPM:
       <input type="range" id="gs-bpm" min="40" max="220" value="90" oninput="S.bpm=+this.value;$('gs-bv').textContent=this.value;$('bpm').value=this.value;$('bv').textContent=this.value" style="width:95px;vertical-align:middle">
       <b id="gs-bv" style="color:var(--t)">90</b>
@@ -19,12 +19,12 @@
   </div>
 
   <div class="wrap" style="gap:8px">
-    <button class="b ghost" id="gs-bot-llm-btn" onclick="toggleGsLlmSplit()" title="Mostrar / Ocultar Maestro Musical IA" style="padding:5px 9px;font-size:14px">🤖</button>
-    <button class="b on" onclick="gsSaveToBrowser()" title="Guardar tablatura en navegador">💾 Guardar</button>
-    <button class="b green" onclick="gsExportTabFile()" title="Descargar archivo de tablatura (.json)">📥 Descargar</button>
-    <button class="b" onclick="$('gs-file-in').click()" title="Cargar archivo de tablatura (.json)">📂 Cargar</button>
+    <button class="b ghost" id="gs-bot-llm-btn" onclick="toggleGsLlmSplit()" title="Mostrar / Ocultar Maestro Musical IA" style="padding:5px 9px;font-size:14px"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4"/><circle cx="9" cy="14" r="1" fill="currentColor"/><circle cx="15" cy="14" r="1" fill="currentColor"/></svg></button>
+    <button class="b on" onclick="gsSaveToBrowser()" title="Guardar tablatura en navegador"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Guardar</button>
+    <button class="b green" onclick="gsExportTabFile()" title="Descargar archivo de tablatura (.json)"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Descargar</button>
+    <button class="b" onclick="$('gs-file-in').click()" title="Cargar archivo de tablatura (.json)"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Cargar</button>
     <input type="file" id="gs-file-in" accept=".json" style="display:none" onchange="gsImportTabFile(event)">
-    <button class="b hot" onclick="gsExportPDF()" title="Exportar Tablatura en PDF">📄 Exportar PDF</button>
+    <button class="b hot" onclick="gsExportPDF()" title="Exportar Tablatura en PDF"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Exportar PDF</button>
   </div>
 </div>
 
